@@ -42,9 +42,11 @@ export default function Chatbot() {
 
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: 'smooth' }) }, [msgs, typing])
 
-  const send = (raw: string) => {
+  const send = (raw: string, chip?: Action) => {
     const t = raw.trim()
     if (!t || typing) return
+    // Clicking a normal menu button (not a mail-flow button) leaves the mail flow.
+    if (chip && !chip.flow) draft.current = null
     push({ who: 'me', text: t })
     setText('')
     setTyping(true)
@@ -87,7 +89,7 @@ export default function Chatbot() {
                       a.href ? (
                         <a key={a.label} className="chat__chip" href={a.href} target={a.href.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer">{a.label} ↗</a>
                       ) : (
-                        <button key={a.label} className="chat__chip" onClick={() => send(a.say ?? a.label)}>{a.label}</button>
+                        <button key={a.label} className="chat__chip" onClick={() => send(a.say ?? a.label, a)}>{a.label}</button>
                       ),
                     )}
                   </div>
@@ -95,6 +97,10 @@ export default function Chatbot() {
               </div>
             ))}
             {typing && <div className="chat__msg chat__msg--bot"><p className="chat__dots" aria-label="Typing"><i /><i /><i /></p></div>}
+          </div>
+          {/* Always-visible menu so the visitor can switch topic at any moment, even mid-mail. */}
+          <div className="chat__quick" aria-label="Suggested questions">
+            {STARTERS.map((a) => <button key={a.label} className="chat__chip" onClick={() => send(a.say ?? a.label, a)}>{a.label}</button>)}
           </div>
           <form className="chat__form" onSubmit={(e) => { e.preventDefault(); send(text) }}>
             <input ref={input} value={text} onChange={(e) => setText(e.target.value)} placeholder="Ask something…" aria-label="Your message" autoComplete="off" />

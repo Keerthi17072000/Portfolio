@@ -265,3 +265,7 @@ section,footer{position:relative}
 .chat__form button:disabled{opacity:.35}
 @media (prefers-reduced-motion:reduce){.chat__panel{animation:none}.chat__dots i{animation:none}}
 @media (prefers-reduced-transparency:reduce){.chat__panel{background:#15141c}}
+.chat__quick{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0;border-top:1px solid var(--line);scrollbar-width:none;overscroll-behavior:contain}
+.chat__quick::-webkit-scrollbar{display:none}
+.chat__quick .chat__chip{flex:none;white-space:nowrap}
+.chat__form{border-top:0}

@@ -3,8 +3,10 @@
 // It never uses pronouns for Keerthivasan; the name is used instead.
 import { education, experience, profile, projects, skills } from '../data/portfolio'
 
-export interface Action { label: string; say?: string; href?: string }
-export interface Reply { text: string; actions?: Action[] }
+// `flow: true` marks a button that belongs to the mail flow; any other button leaves the flow.
+export interface Action { label: string; say?: string; href?: string; flow?: boolean }
+// `matched: false` means answer() fell back to the generic help text (no topic recognised).
+export interface Reply { text: string; actions?: Action[]; matched?: boolean }
 
 export const STARTERS: Action[] = [
   { label: 'Who is Keerthivasan?', say: 'Who is Keerthivasan?' },
@@ -65,7 +67,7 @@ export function answer(input: string): Reply {
     return { text: `${profile.name} — ${profile.role}, based in ${profile.location.replace(' — IN', ', India')}.\n${profile.about}`, actions: STARTERS.slice(1, 5) }
   }
 
-  return { text: "I can answer questions about skills, experience, projects, education and contact details, or help you send a mail. Try one of these:", actions: STARTERS }
+  return { text: "I can answer questions about skills, experience, projects, education and contact details, or help you send a mail. Try one of these:", actions: STARTERS, matched: false }
 }
 
 // ---------- Mail flow ----------
@@ -74,6 +76,8 @@ export type MailStep = 'from' | 'to' | 'how' | 'body' | 'context' | 'confirm'
 export interface MailDraft { step: MailStep; from?: string; to?: string; body?: string; subject?: string }
 
 const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/
+// Finds an address inside a sentence like "my email is a@b.com".
+const pickEmail = (t: string) => t.match(/[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+/)?.[0]
 
 export const isMailIntent = (input: string) =>
   has(input.toLowerCase(), /(send|write|compose|draft|shoot|drop).{0,20}(mail|email|message)|\b(mail|email) (me|him|her|them|keerthi)|^(mail|email)\b/)
@@ -113,42 +117,55 @@ function confirmReply(d: MailDraft): Reply {
     actions: [
       { label: 'Open in Gmail', href: `https://mail.google.com/mail/?view=cm&${q}` },
       { label: 'Open mail app', href: `mailto:${d.to}?subject=${encodeURIComponent(d.subject ?? '')}&body=${encodeURIComponent(body)}` },
-      { label: 'Change message', say: 'Change message' },
+      { label: 'Change message', say: 'Change message', flow: true },
     ],
   }
 }
 
 // Returns the next draft (null = flow finished/cancelled) and what the bot says.
 export function mailStep(d: MailDraft, input: string): { draft: MailDraft | null; reply: Reply } {
-  const text = input.trim()
+  let text = input.trim()
+  if (d.step === 'from' || d.step === 'to') text = pickEmail(text) ?? text
   if (has(text.toLowerCase(), /^(cancel|stop|exit|quit|never ?mind|no thanks)\b/)) {
     return { draft: null, reply: { text: 'No problem, mail cancelled. Anything else I can help with?', actions: STARTERS.slice(0, 4) } }
   }
 
   switch (d.step) {
     case 'from':
+      if (!EMAIL.test(text)) {
+        const other = answer(text) // asked something else? leave the mail flow and answer it
+        if (other.matched !== false) return { draft: null, reply: other }
+      }
       if (!EMAIL.test(text)) return { draft: d, reply: { text: "That doesn't look like an email address. Please enter yours, e.g. name@example.com." } }
       return {
         draft: { ...d, from: text, step: 'to' },
-        reply: { text: `Got it. Who should it go to? Choose below, or type another email address.`, actions: [{ label: `${profile.name} (me)`, say: 'me' }] },
+        reply: { text: `Got it. Who should it go to? Choose below, or type another email address.`, actions: [{ label: `${profile.name} (me)`, say: 'me', flow: true }] },
       }
 
     case 'to': {
       const toMe = has(text.toLowerCase(), /^(me|keerthi|keerthivasan|him|her|them|you)\b/)
+      if (!toMe && !EMAIL.test(text)) {
+        const other = answer(text)
+        if (other.matched !== false) return { draft: null, reply: other }
+      }
       if (!toMe && !EMAIL.test(text)) return { draft: d, reply: { text: `Please type a valid email address, or choose “${profile.name} (me)”.` } }
       return {
         draft: { ...d, to: toMe ? profile.email : text, step: 'how' },
         reply: {
           text: 'Do you want to write the message yourself, or should I write it for you?',
           actions: [
-            { label: "I'll write it", say: "I'll write it myself" },
-            { label: 'Write it for me', say: 'Write it for me' },
+            { label: "I'll write it", say: "I'll write it myself", flow: true },
+            { label: 'Write it for me', say: 'Write it for me', flow: true },
           ],
         },
       }
     }
 
     case 'how':
+      if (!has(text.toLowerCase(), /write|myself|i'll|i will|for me|draft|compose/)) {
+        const other = answer(text)
+        if (other.matched !== false) return { draft: null, reply: other }
+      }
       if (has(text.toLowerCase(), /for me|you write|you draft|draft it|compose it/) && !has(text.toLowerCase(), /myself/)) {
         return { draft: { ...d, step: 'context' }, reply: { text: 'Happy to. What is the mail about? Give me a line of context (e.g. “I want to discuss a React job opening”).' } }
       }
@@ -172,8 +189,8 @@ export function mailStep(d: MailDraft, input: string): { draft: MailDraft | null
         reply: {
           text: 'Sure, let’s redo the message. Write it yourself, or should I write it?',
           actions: [
-            { label: "I'll write it", say: "I'll write it myself" },
-            { label: 'Write it for me', say: 'Write it for me' },
+            { label: "I'll write it", say: "I'll write it myself", flow: true },
+            { label: 'Write it for me', say: 'Write it for me', flow: true },
           ],
         },
       }
