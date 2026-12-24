@@ -12,10 +12,11 @@ export default function Experience() {
     // The green rail grows as you scroll through the section.
     gsap.to('.exp__rail i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.exp__wrap', start: 'top 60%', end: 'bottom 70%', scrub: true } })
     gsap.from('.exp__meta', { x: -40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.exp__meta', start: 'top 85%' } })
+    const cs = getComputedStyle(document.documentElement)
     gsap.utils.toArray<HTMLElement>('.exp__list li').forEach((li) => {
       gsap.from(li, { y: 50, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: li, start: 'top 88%' } })
       // Grey → white as each line reaches the reading position.
-      gsap.fromTo(li, { color: '#6b6b70' }, { color: '#f2f0ea', ease: 'none', scrollTrigger: { trigger: li, start: 'top 85%', end: 'top 50%', scrub: true } })
+      gsap.fromTo(li, { color: cs.getPropertyValue('--fg-dim').trim() }, { color: cs.getPropertyValue('--fg').trim(), ease: 'none', scrollTrigger: { trigger: li, start: 'top 85%', end: 'top 50%', scrub: true } })
     })
   }, { scope: root })
 
