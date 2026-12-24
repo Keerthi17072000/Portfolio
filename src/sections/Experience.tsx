@@ -15,7 +15,7 @@ export default function Experience() {
     gsap.utils.toArray<HTMLElement>('.exp__list li').forEach((li) => {
       gsap.from(li, { y: 50, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: li, start: 'top 88%' } })
       // Grey → white as each line reaches the reading position.
-      gsap.fromTo(li, { color: '#6b6b70' }, { color: '#f2f0ea', ease: 'none', scrollTrigger: { trigger: li, start: 'top 85%', end: 'top 50%', scrub: true } })
+      gsap.fromTo(li, { color: '#a3a09a' }, { color: '#16161a', ease: 'none', scrollTrigger: { trigger: li, start: 'top 85%', end: 'top 50%', scrub: true } })
     })
   }, { scope: root })
 
