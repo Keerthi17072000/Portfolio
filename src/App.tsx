@@ -9,6 +9,7 @@ import { Ambient, GlassFilter } from './components/GlassEffects'
 import { useGlassGlow } from './hooks/useGlassGlow'
 import ProgressBar from './components/ProgressBar'
 import Chatbot from './components/Chatbot'
+import ThemePanel from './components/ThemePanel'
 import Hero from './sections/Hero'
 import Marquee from './sections/Marquee'
 import About from './sections/About'
@@ -58,6 +59,7 @@ export default function App() {
       </main>
       <Contact />
       {ready && <Chatbot />}
+      {ready && <ThemePanel />}
     </>
   )
 }
