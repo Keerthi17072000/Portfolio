@@ -23,6 +23,18 @@ export const PRESETS: Preset[] = [
   { id: 'violet', label: 'Violet', acc: '#7c3aed', acc2: '#db2777', bg: { light: '#f5f2fb', dark: '#0d0b14' } },
   { id: 'ocean', label: 'Ocean', acc: '#0369a1', acc2: '#0d9488', bg: { light: '#eef5f8', dark: '#071218' } },
   { id: 'sunset', label: 'Sunset', acc: '#c2410c', acc2: '#be185d', bg: { light: '#fbf3ee', dark: '#150c0a' } },
+  { id: 'forest', label: 'Forest', acc: '#15803d', acc2: '#a16207', bg: { light: '#f0f5ef', dark: '#08120b' } },
+  { id: 'rose', label: 'Rose', acc: '#e11d48', acc2: '#9333ea', bg: { light: '#fbf0f2', dark: '#16090d' } },
+  { id: 'midnight', label: 'Midnight', acc: '#4f46e5', acc2: '#06b6d4', bg: { light: '#eef0fa', dark: '#06081a' } },
+  { id: 'slate', label: 'Slate', acc: '#64748b', acc2: '#0ea5e9', bg: { light: '#f4f4f5', dark: '#09090b' } },
+  { id: 'gold', label: 'Gold', acc: '#a16207', acc2: '#0f766e', bg: { light: '#faf6e9', dark: '#120f05' } },
+  { id: 'teal', label: 'Teal', acc: '#0f766e', acc2: '#c026d3', bg: { light: '#eef6f5', dark: '#061312' } },
+  { id: 'crimson', label: 'Crimson', acc: '#b91c1c', acc2: '#1d4ed8', bg: { light: '#fbf1f1', dark: '#140808' } },
+  { id: 'lavender', label: 'Lavender', acc: '#8b5cf6', acc2: '#ec4899', bg: { light: '#f6f3fd', dark: '#0e0b18' } },
+  { id: 'mint', label: 'Mint', acc: '#059669', acc2: '#2563eb', bg: { light: '#eefaf5', dark: '#06130e' } },
+  { id: 'amber', label: 'Amber', acc: '#d97706', acc2: '#7c3aed', bg: { light: '#fcf6e8', dark: '#150e04' } },
+  { id: 'cherry', label: 'Cherry', acc: '#be123c', acc2: '#0e7490', bg: { light: '#fbeff2', dark: '#15060a' } },
+  { id: 'coral', label: 'Coral', acc: '#ea580c', acc2: '#0891b2', bg: { light: '#fcf2ec', dark: '#150d09' } },
 ]
 
 export const DEFAULT_THEME: ThemeState = { mode: 'light', preset: 'indigo', acc: PRESETS[0].acc, acc2: PRESETS[0].acc2, bg: null }
