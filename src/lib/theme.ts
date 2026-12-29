@@ -28,6 +28,12 @@ export const PRESETS: Preset[] = [
   { id: 'midnight', label: 'Midnight', acc: '#4f46e5', acc2: '#06b6d4', bg: { light: '#eef0fa', dark: '#06081a' } },
   { id: 'slate', label: 'Slate', acc: '#64748b', acc2: '#0ea5e9', bg: { light: '#f4f4f5', dark: '#09090b' } },
   { id: 'gold', label: 'Gold', acc: '#a16207', acc2: '#0f766e', bg: { light: '#faf6e9', dark: '#120f05' } },
+  { id: 'teal', label: 'Teal', acc: '#0f766e', acc2: '#c026d3', bg: { light: '#eef6f5', dark: '#061312' } },
+  { id: 'crimson', label: 'Crimson', acc: '#b91c1c', acc2: '#1d4ed8', bg: { light: '#fbf1f1', dark: '#140808' } },
+  { id: 'lavender', label: 'Lavender', acc: '#8b5cf6', acc2: '#ec4899', bg: { light: '#f6f3fd', dark: '#0e0b18' } },
+  { id: 'mint', label: 'Mint', acc: '#059669', acc2: '#2563eb', bg: { light: '#eefaf5', dark: '#06130e' } },
+  { id: 'amber', label: 'Amber', acc: '#d97706', acc2: '#7c3aed', bg: { light: '#fcf6e8', dark: '#150e04' } },
+  { id: 'cherry', label: 'Cherry', acc: '#be123c', acc2: '#0e7490', bg: { light: '#fbeff2', dark: '#15060a' } },
   { id: 'coral', label: 'Coral', acc: '#ea580c', acc2: '#0891b2', bg: { light: '#fcf2ec', dark: '#150d09' } },
 ]
 
